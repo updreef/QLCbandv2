@@ -5,11 +5,10 @@ import Link from "next/link";
 import { PartyPopper, Check, Loader2, Clock, MapPin } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import KaartenAppen from "../KaartenAppen";
+import { haalTeller } from "@/lib/teller";
 
 const EVENT_SLUG = "feest-de-kuil";
 const TARGET = new Date("2026-12-12T20:00:00+01:00").getTime();
-// Startgetal: de teller begint hier en telt elke echte aanmelding erbovenop (28 = "0").
-const BASE_COUNT = 28;
 
 function useCountUp(target: number | null, duration = 1500) {
   const [val, setVal] = useState(0);
@@ -37,6 +36,7 @@ type CD = { d: number; h: number; m: number; s: number };
 
 export default function KuilLanding() {
   const [realCount, setRealCount] = useState<number | null>(null);
+  const [laden, setLaden] = useState(true);
   const [cd, setCd] = useState<CD | null>(null);
 
   const [open, setOpen] = useState(false);
@@ -47,15 +47,17 @@ export default function KuilLanding() {
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "dup" | "error">("idle");
   const [msg, setMsg] = useState("");
 
-  const displayTarget = realCount === null ? (BASE_COUNT > 0 ? BASE_COUNT : null) : BASE_COUNT + realCount;
+  // Teller = aanmeldingen via de site + kaarten buiten de site (admin → tab Kaarten).
+  const displayTarget = realCount;
   const shown = useCountUp(displayTarget);
 
   useEffect(() => {
     let active = true;
     (async () => {
-      if (!supabase) return;
-      const { data: c } = await supabase.rpc("rsvp_count", { p_event_slug: EVENT_SLUG });
-      if (active && typeof c === "number") setRealCount(c);
+      const c = await haalTeller(EVENT_SLUG);
+      if (!active) return;
+      if (c !== null) setRealCount(c);
+      setLaden(false);
     })();
     return () => {
       active = false;
@@ -214,6 +216,8 @@ export default function KuilLanding() {
                     {shown === 1 ? "feestbeest is erbij 🎉" : "feestbeesten zijn erbij 🎉"}
                   </p>
                 </>
+              ) : laden ? (
+                <div className="font-poster text-7xl sm:text-8xl leading-[0.8] text-brand-green-light/30 mt-1" aria-hidden>…</div>
               ) : (
                 <p className="font-poster uppercase text-brand-crm text-3xl sm:text-4xl leading-none tracking-wide mt-1">Wees een van de eersten 🎉</p>
               )}

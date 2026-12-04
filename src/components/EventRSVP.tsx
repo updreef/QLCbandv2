@@ -4,21 +4,20 @@ import { useEffect, useState } from "react";
 import { PartyPopper, Check, Loader2, Users } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import KaartenAppen from "./KaartenAppen";
+import { haalTeller } from "@/lib/teller";
 
 /**
  * Aanmeld-blok met live teller voor een evenement.
- * - Teller via de Supabase-functie rsvp_count() (privacyveilig: alleen het aantal).
+ * - Teller via haalTeller(): aanmeldingen + kaarten buiten de site (privacyveilig: alleen het aantal).
  * - Aanmelding als rij in public.event_rsvps (anon mag alleen inserten).
  * Valt netjes terug op een vriendelijke melding zolang de database nog uit staat.
  */
 export default function EventRSVP({
   eventSlug,
   dateLabel = "het feest",
-  baseCount = 0,
 }: {
   eventSlug: string;
   dateLabel?: string;
-  baseCount?: number;
 }) {
   const [count, setCount] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
@@ -32,9 +31,8 @@ export default function EventRSVP({
   useEffect(() => {
     let active = true;
     (async () => {
-      if (!supabase) return;
-      const { data, error } = await supabase.rpc("rsvp_count", { p_event_slug: eventSlug });
-      if (active && !error && typeof data === "number") setCount(data);
+      const c = await haalTeller(eventSlug);
+      if (active && c !== null) setCount(c);
     })();
     return () => {
       active = false;
@@ -80,8 +78,8 @@ export default function EventRSVP({
   const kaartenBijDeKuil = eventSlug === "feest-de-kuil";
   const naam = `${first.trim()} ${last.trim()}`.trim();
 
-  // Weergegeven teller = startgetal + echte aanmeldingen.
-  const shown = baseCount + (count ?? 0);
+  // Weergegeven teller = aanmeldingen + kaarten buiten de site.
+  const shown = count ?? 0;
 
   return (
     <div

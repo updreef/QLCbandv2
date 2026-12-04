@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import {
-  Inbox, Calendar, BookOpen, LogOut, Loader2, Trash2, Plus, Save, X, AlertCircle,
+  Inbox, Calendar, BookOpen, LogOut, Loader2, Trash2, Plus, Save, X, AlertCircle, Ticket, Minus,
 } from "lucide-react";
 
 /* ────────────────────────── types ────────────────────────── */
@@ -150,13 +150,14 @@ function LoginForm() {
 
 /* ────────────────────────── dashboard ────────────────────────── */
 
-type Tab = "leads" | "shows" | "blog";
+type Tab = "leads" | "kaarten" | "shows" | "blog";
 
 function Dashboard({ onLogout }: { onLogout: () => void }) {
   const [tab, setTab] = useState<Tab>("leads");
 
   const tabs: { id: Tab; label: string; icon: typeof Inbox }[] = [
     { id: "leads", label: "Aanvragen", icon: Inbox },
+    { id: "kaarten", label: "Kaarten", icon: Ticket },
     { id: "shows", label: "Shows", icon: Calendar },
     { id: "blog", label: "Blog", icon: BookOpen },
   ];
@@ -188,6 +189,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         </div>
 
         {tab === "leads" && <LeadsPanel />}
+        {tab === "kaarten" && <KaartenPanel />}
         {tab === "shows" && <ShowsPanel />}
         {tab === "blog" && <BlogPanel />}
       </div>
@@ -267,6 +269,78 @@ function LeadsPanel() {
   );
 }
 
+/* ────────────────────────── kaarten ────────────────────────── */
+
+interface KaartenRow {
+  event_slug: string;
+  kaarten_extra: number;
+}
+
+/**
+ * Kaarten die buiten de site zijn verkocht (bv. via Dave). Telt op bij de
+ * aanmeldingen in de teller op de site (Supabase-functie event_teller).
+ */
+function KaartenPanel() {
+  const [rows, setRows] = useState<KaartenRow[] | null>(null);
+  const [fout, setFout] = useState("");
+  const [bezig, setBezig] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const { data, error } = await supabase!.from("event_kaarten").select("event_slug, kaarten_extra").order("event_slug");
+    if (error) setFout("Tabel event_kaarten niet gevonden. Draai eerst migratie 0003_kaarten_extra.sql in Supabase.");
+    setRows((data as KaartenRow[]) ?? []);
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+
+  const zet = async (slug: string, waarde: number) => {
+    const kaarten_extra = Math.max(0, waarde);
+    setBezig(slug);
+    const { error } = await supabase!
+      .from("event_kaarten")
+      .update({ kaarten_extra, updated_at: new Date().toISOString() })
+      .eq("event_slug", slug);
+    setBezig(null);
+    if (error) { alert(`Opslaan mislukt: ${error.message}`); return; }
+    setRows((rs) => (rs ?? []).map((r) => (r.event_slug === slug ? { ...r, kaarten_extra } : r)));
+  };
+
+  if (rows === null) return <Loader2 className="w-6 h-6 animate-spin text-brand-amber" />;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-brand-text-muted font-mono max-w-2xl">
+        Kaarten verkocht buiten de site (bv. via Dave). Dit aantal telt op bij de aanmeldingen in de teller op de site.
+        Tel alleen mensen die zich niet ook op de site hebben aangemeld, anders tellen ze dubbel.
+      </p>
+      {fout && <p className="text-sm text-brand-red font-mono">{fout}</p>}
+      {rows.map((r) => (
+        <div key={r.event_slug} className="bg-brand-bg-2 border-2 border-brand-cream/30 rounded-xl p-4 flex flex-wrap items-center gap-3">
+          <span className="font-semibold text-sm text-brand-cream">{r.event_slug}</span>
+          <div className="ml-auto flex items-center gap-2">
+            <button onClick={() => zet(r.event_slug, r.kaarten_extra - 1)} disabled={bezig === r.event_slug || r.kaarten_extra <= 0} className="w-9 h-9 border-2 border-brand-cream/30 text-brand-cream hover:border-brand-neon disabled:opacity-40 inline-flex items-center justify-center" aria-label="Eén kaart minder">
+              <Minus className="w-4 h-4" />
+            </button>
+            <input
+              type="number"
+              min={0}
+              defaultValue={r.kaarten_extra}
+              key={r.kaarten_extra}
+              onBlur={(e) => { const v = parseInt(e.target.value, 10) || 0; if (v !== r.kaarten_extra) zet(r.event_slug, v); }}
+              onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
+              className={`${inputClass} w-24 text-center`}
+              aria-label={`Kaarten buiten de site voor ${r.event_slug}`}
+            />
+            <button onClick={() => zet(r.event_slug, r.kaarten_extra + 1)} disabled={bezig === r.event_slug} className="w-9 h-9 border-2 border-brand-cream/30 text-brand-cream hover:border-brand-neon disabled:opacity-40 inline-flex items-center justify-center" aria-label="Eén kaart meer">
+              <Plus className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ────────────────────────── shows ────────────────────────── */
 
 const emptyShow: Omit<ShowRow, "id"> = {
@@ -292,11 +366,10 @@ function ShowsPanel() {
     if (!editing?.title || !editing?.date) { alert("Titel en datum zijn verplicht."); return; }
     const slug = (editing.slug || editing.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
     const payload = { ...emptyShow, ...editing, slug };
-    if (editing.id) {
-      await supabase!.from("shows").update(payload).eq("id", editing.id);
-    } else {
-      await supabase!.from("shows").insert(payload);
-    }
+    const { error } = editing.id
+      ? await supabase!.from("shows").update(payload).eq("id", editing.id)
+      : await supabase!.from("shows").insert(payload);
+    if (error) { alert(`Opslaan mislukt: ${error.message}`); return; }
     setEditing(null);
     load();
   };
