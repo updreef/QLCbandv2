@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Inter, Special_Elite } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const bebas = Bebas_Neue({
+// Lettertypes staan in de repo, niet via next/font/google: dan hangt een build
+// niet af van Google Fonts.
+const bebas = localFont({
+  src: "./fonts/bebas-neue.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-bebas",
   display: "swap",
 });
 
-const inter = Inter({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "400 700",
   variable: "--font-inter",
   display: "swap",
 });
 
-const typewriter = Special_Elite({
+const typewriter = localFont({
+  src: "./fonts/special-elite.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-typewriter",
   display: "swap",
 });
