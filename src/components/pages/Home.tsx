@@ -25,8 +25,8 @@ export default function Home({ upcomingShow, isUpcoming = false }: { upcomingSho
   };
 
   const terugblik = !isUpcoming && upcomingShow ? liveMoments.filter((m) => m.showSlug === upcomingShow.slug).slice(0, 3) : [];
-  // De clips van de terugblik staan er al boven, dus die niet nog eens.
-  const sliderClips = liveMoments.filter((m) => !terugblik.includes(m));
+  // Eén clip per show; de rest staat bij Optredens.
+  const sliderClips = liveMoments.filter((m, i) => !terugblik.includes(m) && liveMoments.findIndex((x) => x.showSlug === m.showSlug && !terugblik.includes(x)) === i);
   const showDate = upcomingShow ? new Date(upcomingShow.date + "T00:00:00") : null;
 
   return (
@@ -119,8 +119,9 @@ export default function Home({ upcomingShow, isUpcoming = false }: { upcomingSho
                 ))}
               </div>
               <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                {/* Stilstaand: de opening en de bandvideo bewegen al, meer wordt te druk. */}
                 {terugblik.map((m) => (
-                  <LazyVideo key={m.id} src={m.video} poster={m.poster} aria-label={`Quarter Life Crisis live: ${m.title}`} className="w-full aspect-[9/16] object-cover border border-brand-crm/20" />
+                  <img key={m.id} src={m.poster} alt={`Quarter Life Crisis live: ${m.title}`} loading="lazy" className="w-full aspect-[9/16] object-cover border border-brand-crm/20" />
                 ))}
               </div>
             </div>
