@@ -209,7 +209,7 @@ export const shows: Show[] = [
 
 // Geboekt, maar nog zonder datum. Datum bekend? Verplaats hem dan naar 'shows' hierboven.
 export const datumVolgt: { title: string; note: string }[] = [
-  { title: "Feest bij Procfield", note: "Besloten feest" }
+  { title: "Feest bij Profield", note: "Besloten feest" }
 ];
 
 // Live-video snippets, filmed on stage. Linked to a show via showSlug.
