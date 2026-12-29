@@ -95,6 +95,14 @@ body {
   padding: 5px 12px;
 }
 
+/* Posterletters zoals op de Instagram-hoogtepunten: harde slagschaduw */
+.qlc-poster-letters {
+  text-shadow: 0.055em 0.055em 0 #5d2a58;
+}
+.qlc-poster-letters-dark {
+  text-shadow: 0.055em 0.055em 0 #201c26;
+}
+
 /* Ticket-perforatie: ronde inkepingen (kleur = paginakleur meegeven via --notch) */
 .qlc-notch {
   position: absolute;

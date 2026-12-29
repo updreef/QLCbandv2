@@ -25,6 +25,7 @@ export interface Show {
   image: string;
   highlights?: string[];
   rsvp?: boolean; // true = toon aanmeld-blok + teller op de detailpagina
+  photos?: string[]; // foto's op de detailpagina
   poster?: string; // optionele brede event-poster (full-width banner bovenaan de detailpagina)
 }
 
@@ -140,8 +141,9 @@ export const shows: Show[] = [
     city: "Bunschoten-Spakenburg",
     description: "Kerstcrisis in De Kuil! Op 12 december sloten we het jaar af in Sportcafé De Kuil: live QLC én DJ Chesto, in kerstsfeer en tot in de late uurtjes. Bedankt aan iedereen die erbij was!",
     status: 'past',
-    image: "/images/kerstcrisis-de-kuil.jpg",
-    poster: "/images/kerstcrisis-de-kuil.jpg",
+    image: "/images/kuil-podium.jpg",
+    poster: "/images/kuil-podium.jpg",
+    photos: ["/images/kuil-foto-1.jpg", "/images/kuil-foto-2.jpg", "/images/kuil-foto-3.jpg"],
     highlights: ["Live QLC", "DJ Chesto", "Kerstsfeer in De Kuil", "Dansen tot in de late uurtjes"],
     rsvp: true
   },
@@ -183,7 +185,7 @@ export const shows: Show[] = [
     location: "Scholekster 57",
     address: "Scholekster 57",
     city: "Bunschoten-Spakenburg",
-    description: "Na ons spetterende debuut van maar liefst twee optredens vinden we het tijd voor de volgende stap: een tuinconcert. We spelen ongeveer een uur onze favoriete nummers en zorgen daarna samen voor een gezellige zomeravond. Statistisch gezien is de kans groot dat het prachtig weer wordt.",
+    description: "Op 1 augustus speelden we in de tuin aan de Scholekster: een uur live QLC, en daarna met zijn allen een lange zomeravond in met DJ Chesto en beer pong.",
     status: 'past',
     // Frame uit een eigen Backyard-video.
     image: "/videos/live-moments/backyard-2.jpg",
@@ -205,8 +207,53 @@ export const shows: Show[] = [
   }
 ];
 
+// Geboekt, maar nog zonder datum. Datum bekend? Verplaats hem dan naar 'shows' hierboven.
+export const datumVolgt: { title: string; note: string }[] = [
+  { title: "Feest bij Procfield", note: "Besloten feest" }
+];
+
 // Live-video snippets, filmed on stage. Linked to a show via showSlug.
 export const liveMoments: LiveMoment[] = [
+  {
+    id: "kuil-1",
+    title: "Kerstcrisis",
+    video: "/videos/live-moments/kuil-1.mp4",
+    poster: "/videos/live-moments/kuil-1.jpg",
+    showSlug: "feest-de-kuil",
+    portrait: true
+  },
+  {
+    id: "kuil-2",
+    title: "Kerstcrisis",
+    video: "/videos/live-moments/kuil-2.mp4",
+    poster: "/videos/live-moments/kuil-2.jpg",
+    showSlug: "feest-de-kuil",
+    portrait: true
+  },
+  {
+    id: "kuil-3",
+    title: "Kerstcrisis",
+    video: "/videos/live-moments/kuil-3.mp4",
+    poster: "/videos/live-moments/kuil-3.jpg",
+    showSlug: "feest-de-kuil",
+    portrait: true
+  },
+  {
+    id: "kuil-4",
+    title: "Kerstcrisis",
+    video: "/videos/live-moments/kuil-4.mp4",
+    poster: "/videos/live-moments/kuil-4.jpg",
+    showSlug: "feest-de-kuil",
+    portrait: true
+  },
+  {
+    id: "kuil-5",
+    title: "Kerstcrisis",
+    video: "/videos/live-moments/kuil-5.mp4",
+    poster: "/videos/live-moments/kuil-5.jpg",
+    showSlug: "feest-de-kuil",
+    portrait: true
+  },
   {
     id: "havenpop-1",
     title: "Havenpop 2026",

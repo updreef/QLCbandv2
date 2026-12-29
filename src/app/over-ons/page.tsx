@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import OverOns from "@/components/pages/OverOns";
+import { getShows } from "@/lib/content";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Over Ons",
@@ -8,6 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/over-ons" },
 };
 
-export default function OverOnsPage() {
-  return <OverOns />;
+export default async function OverOnsPage() {
+  const shows = await getShows();
+  return <OverOns aantalShows={shows.filter((s) => s.status === "past").length} />;
 }

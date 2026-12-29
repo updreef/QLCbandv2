@@ -1,35 +1,28 @@
-import SquiggleUnderline from "../SquiggleUnderline";
+import PageHeader from "../PageHeader";
 
-export default function OverOns() {
+export default function OverOns({ aantalShows }: { aantalShows: number }) {
   return (
     <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 min-h-screen">
       <div className="max-w-6xl mx-auto">
 
-        {/* Page Header */}
-        <div className="text-center md:text-left mb-16">
-          <p className="text-brand-neon font-mono uppercase text-xs tracking-[0.25em]">OVER ONS</p>
-          <h1 className="font-display text-5xl sm:text-6xl text-brand-cream uppercase tracking-wider">
-            WIE WE ZIJN
-          </h1>
-          <SquiggleUnderline className="mx-auto md:mx-0" />
-        </div>
+        <PageHeader label="Over ons" title="Wie we zijn" />
 
         {/* Two-column: photo + story */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* Photo */}
           <div className="relative justify-self-center lg:justify-self-start">
-            <div className="absolute -inset-2 bg-brand-neon blob-about-photo border-3 border-brand-cream rotate-[2deg] -z-10" />
+            <span className="absolute -top-3 right-10 z-10 w-24 h-6 bg-brand-tlbr/40 border border-brand-crm/20 rotate-6" aria-hidden />
             <img
               src="/images/band-live.jpg"
               alt="Quarter Life Crisis live op het podium"
-              className="w-full max-w-md object-cover blob-about-photo border-3 border-brand-cream hard-shadow-cyan"
+              className="w-full max-w-md object-cover border border-brand-crm/20 shadow-[12px_12px_0_0_#5d2a58] -rotate-2"
               referrerPolicy="no-referrer"
             />
           </div>
 
           {/* Story */}
-          <div className="flex flex-col gap-5 text-sm sm:text-base leading-relaxed text-brand-text-muted">
+          <div className="flex flex-col gap-5 text-base leading-relaxed text-brand-crm/80">
             <p>
               Het begon zoals de beste ideeën beginnen: met een biertje in de tuin. Zes mannen, midden twintig, en die ene vraag die maar bleef hangen, waarom zijn we eigenlijk gestopt met muziek maken?
             </p>
@@ -45,17 +38,17 @@ export default function OverOns() {
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 mt-6">
-              <div className="border-2 border-brand-cream rounded-lg p-4 bg-brand-bg-2 text-center hard-shadow-amber">
-                <div className="font-display text-4xl sm:text-5xl text-brand-green-light leading-none">3</div>
-                <div className="text-[10px] font-mono text-brand-text-muted uppercase tracking-widest mt-2">Shows</div>
+              <div className="border border-brand-crm/15  p-4 bg-brand-bg-2 text-center shadow-[6px_6px_0_0_#5d2a58]">
+                <div className="font-poster text-4xl sm:text-5xl text-brand-gold leading-none">{aantalShows}</div>
+                <div className="text-xs font-stamp text-brand-text-muted uppercase tracking-widest mt-2">Shows</div>
               </div>
-              <div className="border-2 border-brand-cream rounded-lg p-4 bg-brand-bg-2 text-center hard-shadow-amber">
-                <div className="font-display text-4xl sm:text-5xl text-brand-green-light leading-none">6</div>
-                <div className="text-[10px] font-mono text-brand-text-muted uppercase tracking-widest mt-2">Leden</div>
+              <div className="border border-brand-crm/15  p-4 bg-brand-bg-2 text-center shadow-[6px_6px_0_0_#5d2a58]">
+                <div className="font-poster text-4xl sm:text-5xl text-brand-gold leading-none">6</div>
+                <div className="text-xs font-stamp text-brand-text-muted uppercase tracking-widest mt-2">Leden</div>
               </div>
-              <div className="border-2 border-brand-cream rounded-lg p-4 bg-brand-bg-2 text-center hard-shadow-amber">
-                <div className="font-display text-4xl sm:text-5xl text-brand-green-light leading-none">1</div>
-                <div className="text-[10px] font-mono text-brand-text-muted uppercase tracking-widest mt-2">Missie</div>
+              <div className="border border-brand-crm/15  p-4 bg-brand-bg-2 text-center shadow-[6px_6px_0_0_#5d2a58]">
+                <div className="font-poster text-4xl sm:text-5xl text-brand-gold leading-none">1</div>
+                <div className="text-xs font-stamp text-brand-text-muted uppercase tracking-widest mt-2">Missie</div>
               </div>
             </div>
           </div>

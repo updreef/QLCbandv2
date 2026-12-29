@@ -1,6 +1,6 @@
 import { ArrowLeft, Calendar, MapPin, Clock, Star, Film } from "lucide-react";
 import { liveMoments, type Show } from "../../data";
-import SquiggleUnderline from "../SquiggleUnderline";
+import LiveClips from "../LiveClips";
 import EventRSVP from "../EventRSVP";
 
 const DAYS = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
@@ -18,7 +18,7 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
         <p className="text-brand-crm/60 mb-8">We konden het gevraagde optreden niet vinden.</p>
         <a
           href="/optredens"
-          className="font-poster uppercase tracking-widest text-sm px-6 py-3 bg-brand-tlbr text-brand-base3 rounded-lg"
+          className="font-poster uppercase tracking-widest text-sm px-6 py-3 bg-brand-tlbr text-brand-base3 "
         >
           Terug naar optredens
         </a>
@@ -50,7 +50,7 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
           <img
             src={show.poster}
             alt={show.title}
-            className="w-full rounded-2xl border border-brand-crm/15 mb-10 shadow-[10px_10px_0_0_#5d2a58]"
+            className="w-full  border border-brand-crm/15 mb-10 shadow-[10px_10px_0_0_#5d2a58]"
           />
         )}
 
@@ -62,23 +62,22 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
         >
           {isUpcoming ? "Aankomend" : "Archief"}
         </span>
-        <h1 className="font-poster uppercase text-brand-crm text-5xl sm:text-6xl md:text-7xl leading-[0.85] mt-4">
+        <h1 className="qlc-poster-letters font-poster uppercase text-brand-gold text-5xl sm:text-6xl md:text-7xl leading-[0.85] mt-4">
           {show.title}
         </h1>
-        <SquiggleUnderline />
 
         {/* Info-chips */}
         <div className="flex flex-wrap gap-2.5 mt-5">
-          <span className="inline-flex items-center gap-1.5 bg-brand-base2 border border-brand-crm/15 rounded-lg px-3 py-2 text-sm text-brand-crm">
+          <span className="inline-flex items-center gap-1.5 bg-brand-base2 border border-brand-crm/15  px-3 py-2 text-sm text-brand-crm">
             <Calendar className="w-4 h-4 text-brand-tlbr shrink-0" /> {dateLong}
           </span>
           {show.time && (
-            <span className="inline-flex items-center gap-1.5 bg-brand-base2 border border-brand-crm/15 rounded-lg px-3 py-2 text-sm text-brand-crm">
+            <span className="inline-flex items-center gap-1.5 bg-brand-base2 border border-brand-crm/15  px-3 py-2 text-sm text-brand-crm">
               <Clock className="w-4 h-4 text-brand-tlbr shrink-0" /> {show.time}
             </span>
           )}
           {show.location && (
-            <span className="inline-flex items-center gap-1.5 bg-brand-base2 border border-brand-crm/15 rounded-lg px-3 py-2 text-sm text-brand-crm">
+            <span className="inline-flex items-center gap-1.5 bg-brand-base2 border border-brand-crm/15  px-3 py-2 text-sm text-brand-crm">
               <MapPin className="w-4 h-4 text-brand-tlbr shrink-0" /> {show.location}
               {show.city ? `, ${show.city}` : ""}
             </span>
@@ -98,14 +97,14 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
         {/* Highlights + praktisch */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
           {show.highlights && (
-            <div className="bg-brand-base2 border border-brand-crm/15 rounded-2xl p-6 shadow-[6px_6px_0_0_#5d2a58]">
+            <div className="bg-brand-base2 border border-brand-crm/15  p-6 shadow-[6px_6px_0_0_#5d2a58]">
               <h3 className="font-poster uppercase tracking-wider text-brand-crm text-2xl flex items-center gap-2">
                 <Star className="w-5 h-5 text-brand-tlbr" /> {isUpcoming ? "Wat je kunt verwachten" : "Hoogtepunten"}
               </h3>
               <ul className="flex flex-col gap-2.5 mt-4">
                 {show.highlights.map((h, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-sm text-brand-crm/80">
-                    <span className="text-brand-pb font-bold leading-none mt-0.5">&bull;</span>
+                    <span className="text-brand-pp font-bold leading-none mt-0.5">&bull;</span>
                     <span>{h}</span>
                   </li>
                 ))}
@@ -113,7 +112,7 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
             </div>
           )}
 
-          <div className="bg-brand-base2 border border-brand-crm/15 rounded-2xl p-6 shadow-[6px_6px_0_0_#1c857a] flex flex-col gap-4">
+          <div className="bg-brand-base2 border border-brand-crm/15  p-6 shadow-[6px_6px_0_0_#1c857a] flex flex-col gap-4">
             <h3 className="font-poster uppercase tracking-wider text-brand-crm text-2xl">Praktisch</h3>
             <div className="flex items-start gap-3 text-sm">
               <MapPin className="w-5 h-5 text-brand-tlbr shrink-0 mt-0.5" />
@@ -135,7 +134,7 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
             {isUpcoming && !show.rsvp && (
               <a
                 href="/boek-ons"
-                className="mt-1 text-center font-poster uppercase tracking-wider text-sm py-2.5 bg-brand-tlbr text-brand-base3 rounded-lg hover:bg-brand-crm transition-colors"
+                className="mt-1 text-center font-poster uppercase tracking-wider text-sm py-2.5 bg-brand-tlbr text-brand-base3  hover:bg-brand-crm transition-colors"
               >
                 Boek ons voor jouw feest
               </a>
@@ -143,7 +142,7 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
             {isUpcoming && show.rsvp && (
               <a
                 href="#aanmelden"
-                className="mt-1 text-center font-poster uppercase tracking-wider text-sm py-2.5 bg-brand-tlbr text-brand-base3 rounded-lg hover:bg-brand-crm transition-colors"
+                className="mt-1 text-center font-poster uppercase tracking-wider text-sm py-2.5 bg-brand-tlbr text-brand-base3  hover:bg-brand-crm transition-colors"
               >
                 Meld je aan
               </a>
@@ -151,37 +150,22 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
           </div>
         </div>
 
+        {/* Foto's */}
+        {show.photos && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
+            {show.photos.map((f) => (
+              <img key={f} src={f} alt={`Quarter Life Crisis bij ${show.title}`} loading="lazy" className="w-full aspect-square object-cover border border-brand-crm/20" />
+            ))}
+          </div>
+        )}
+
         {/* Live Moments */}
         {showMoments.length > 0 && (
           <div className="mt-12">
             <h3 className="font-poster uppercase tracking-wider text-brand-crm text-2xl flex items-center gap-2 mb-5">
               <Film className="w-5 h-5 text-brand-tlbr" /> Live moments
             </h3>
-            <div className="flex flex-wrap gap-4">
-              {showMoments.map((m) => (
-                <figure
-                  key={m.id}
-                  className={`bg-brand-base3 border border-brand-crm/15 rounded-xl overflow-hidden shadow-[6px_6px_0_0_#5d2a58] ${
-                    m.portrait ? "w-[calc(50%-0.5rem)] sm:w-[220px]" : "w-full sm:w-[380px]"
-                  }`}
-                >
-                  <video
-                    src={m.video}
-                    poster={m.poster}
-                    controls
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                    aria-label={`Quarter Life Crisis spelen ${m.title} live`}
-                    className={`w-full ${m.portrait ? "aspect-[9/16]" : "aspect-video"} object-cover bg-brand-base3`}
-                  />
-                  <figcaption className="px-3 py-2 text-xs font-stamp uppercase tracking-widest text-brand-crm/80 border-t border-brand-crm/10">
-                    {m.title}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <LiveClips clips={showMoments} />
           </div>
         )}
 
