@@ -40,7 +40,7 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
         {/* Terug */}
         <a
           href="/optredens"
-          className="inline-flex items-center gap-2 font-stamp text-xs uppercase tracking-[0.18em] text-brand-tlbr mb-8 hover:text-brand-crm transition-colors group"
+          className="flex w-fit items-center gap-2 font-stamp text-xs uppercase tracking-[0.18em] text-brand-tlbr mb-8 hover:text-brand-crm transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Terug naar alle optredens
         </a>
@@ -154,7 +154,7 @@ export default function OptredensDetail({ show }: OptredensDetailProps) {
         {show.photos && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
             {show.photos.map((f) => (
-              <img key={f} src={f} alt={`Quarter Life Crisis bij ${show.title}`} loading="lazy" className="w-full aspect-square object-cover border border-brand-crm/20" />
+              <img key={f} src={f} alt={`Quarter Life Crisis bij ${show.title}`} loading="lazy" className={`w-full object-cover border border-brand-crm/20 ${show.photos!.length === 1 ? "sm:col-span-2" : "aspect-square"}`} />
             ))}
           </div>
         )}

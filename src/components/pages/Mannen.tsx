@@ -5,6 +5,7 @@ import { members } from "../../data";
 import { Star, Sliders, Zap, X, Instagram, Music } from "lucide-react";
 import PageHeader from "../PageHeader";
 import LazyVideo from "../LazyVideo";
+import Drumstel from "../Drumstel";
 
 export default function Mannen() {
   const [selectedMember, setSelectedMember] = useState<typeof members[0] | null>(null);
@@ -93,6 +94,8 @@ export default function Mannen() {
             );
           })}
         </div>
+
+        <Drumstel />
 
         {/* Member Focus Lightbox Modal */}
         {selectedMember && (

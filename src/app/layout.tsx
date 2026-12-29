@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     url: "https://quarterlifecrisis.nl/",
     images: [
       {
-        url: "/images/band-live.jpg",
+        url: "/images/kuil-podium.jpg",
         alt: "Quarter Life Crisis live op het podium",
       },
     ],
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "Quarter Life Crisis | Band uit Spakenburg & Amersfoort",
     description:
       "Zeskoppige band uit Spakenburg & Amersfoort. Play loud, grow up later.",
-    images: ["/images/band-live.jpg"],
+    images: ["/images/kuil-podium.jpg"],
   },
 };
 

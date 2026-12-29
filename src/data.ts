@@ -91,8 +91,8 @@ export const members: Member[] = [
     role: "Drums",
     avatar: "/images/members/yoran.jpg",
     video: "/videos/members/yoran.mp4",
-    bio: "Yoran is onze nieuwe man achter de drums. Een stevige beat, een volle zaal en lekker samen knallen.",
-    funFact: "",
+    bio: "Komt uit het oosten, en dat hoor je tot in Spakenburg. Door de week leert Yoran voor meubelmaker en maakt hij dingen van hout. In het weekend slaat hij erop. Geef hem een bas en dat gaat ook gewoon goed. Eindelijk een drummer die zijn eigen kruk kan repareren.",
+    funFact: "Wil later gitaren bouwen. De rest van de band staat al in de rij voor een custom.",
     instagram: "https://instagram.com/yyoorraann",
     gear: []
   },
@@ -158,6 +158,7 @@ export const shows: Show[] = [
     description: "Op 21 november speelden we op een verjaardagsfeest bij Herubo. Een avond live QLC, met geluid, licht en rook erbij.",
     status: 'past',
     image: "/images/herubo.jpg",
+    photos: ["/images/herubo.jpg"],
     highlights: ["Live QLC", "Verjaardagsfeest", "Eigen geluid en licht"]
   },
   {
@@ -214,26 +215,34 @@ export const datumVolgt: { title: string; note: string }[] = [
 // Live-video snippets, filmed on stage. Linked to a show via showSlug.
 export const liveMoments: LiveMoment[] = [
   {
-    id: "kuil-1",
-    title: "Kerstcrisis",
-    video: "/videos/live-moments/kuil-1.mp4",
-    poster: "/videos/live-moments/kuil-1.jpg",
+    id: "kuil-lampjes",
+    title: "Lampjes aan",
+    video: "/videos/live-moments/kuil-lampjes.mp4",
+    poster: "/videos/live-moments/kuil-lampjes.jpg",
     showSlug: "feest-de-kuil",
     portrait: true
   },
   {
     id: "kuil-2",
-    title: "Kerstcrisis",
+    title: "Handen omhoog",
     video: "/videos/live-moments/kuil-2.mp4",
     poster: "/videos/live-moments/kuil-2.jpg",
     showSlug: "feest-de-kuil",
     portrait: true
   },
   {
-    id: "kuil-3",
-    title: "Kerstcrisis",
-    video: "/videos/live-moments/kuil-3.mp4",
-    poster: "/videos/live-moments/kuil-3.jpg",
+    id: "kuil-1",
+    title: "Iedereen omhoog",
+    video: "/videos/live-moments/kuil-1.mp4",
+    poster: "/videos/live-moments/kuil-1.jpg",
+    showSlug: "feest-de-kuil",
+    portrait: true
+  },
+  {
+    id: "kuil-slot",
+    title: "De buiging",
+    video: "/videos/live-moments/kuil-slot.mp4",
+    poster: "/videos/live-moments/kuil-slot.jpg",
     showSlug: "feest-de-kuil",
     portrait: true
   },
@@ -242,14 +251,6 @@ export const liveMoments: LiveMoment[] = [
     title: "Kerstcrisis",
     video: "/videos/live-moments/kuil-4.mp4",
     poster: "/videos/live-moments/kuil-4.jpg",
-    showSlug: "feest-de-kuil",
-    portrait: true
-  },
-  {
-    id: "kuil-5",
-    title: "Kerstcrisis",
-    video: "/videos/live-moments/kuil-5.mp4",
-    poster: "/videos/live-moments/kuil-5.jpg",
     showSlug: "feest-de-kuil",
     portrait: true
   },

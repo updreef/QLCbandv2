@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Calendar, MapPin, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { datumVolgt, liveMoments, type Show } from "../../data";
 import LazyVideo from "../LazyVideo";
+import HeroVideo from "../HeroVideo";
 
 const WEEKDAYS = ["Zondag", "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag"];
 const MONTHS = ["Januari", "Februari", "Maart", "April", "Mei", "Juni", "Juli", "Augustus", "September", "Oktober", "November", "December"];
@@ -31,50 +32,15 @@ export default function Home({ upcomingShow, isUpcoming = false }: { upcomingSho
   return (
     <div>
       {/* 1. HERO — full-bleed video, rustige donkere overlay */}
-      <section className="relative min-h-[86vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {/* Desktop/tablet: brede (vierkante) hero-video */}
-          <video
-            className="hidden sm:block w-full h-full object-cover object-[50%_35%]"
-            poster="/images/hero-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden="true"
-          >
-            <source src="/videos/hero/hero-movie.mp4" type="video/mp4" />
-          </video>
-          {/* Mobiel: staande live-video (vult het scherm op telefoon) */}
-          <video
-            className="block sm:hidden w-full h-full object-cover object-center"
-            poster="/images/hero2-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden="true"
-          >
-            <source src="/videos/hero/hero2.mp4" type="video/mp4" />
-          </video>
-          {/* Donkere, rustige overlay zodat de tekst leesbaar blijft */}
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-base3/80 via-brand-base/60 to-brand-base3/90" />
-          <div className="absolute inset-0 bg-brand-pd/20" />
-          <div className="qlc-halftone absolute inset-0 opacity-20 mix-blend-soft-light" />
-        </div>
+      <section className="relative min-h-[92svh] flex items-end sm:items-center overflow-hidden bg-brand-base3">
+        <HeroVideo />
 
-        <div className="absolute top-4 right-4 z-20 font-stamp text-[10px] tracking-[0.16em] text-brand-crm/80 bg-brand-base3/70 border border-brand-crm/20 px-2 py-1">
-          &#9654; LIVE
-        </div>
-
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-24">
-          <div className="max-w-5xl mx-auto">
-            <span className="qlc-stamp text-brand-tlbr -rotate-2 inline-block">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-40 sm:pt-24 pb-20 pointer-events-none">
+          <div className="max-w-6xl mx-auto [&_a]:pointer-events-auto">
+            <span className="qlc-stamp text-brand-crm bg-brand-pm -rotate-2 inline-block">
               Band &middot; Spakenburg / Amersfoort
             </span>
-            <h1 className="qlc-poster-letters font-poster uppercase text-brand-crm leading-[0.82] mt-5 mb-3 text-[clamp(3rem,10vw,7.5rem)] drop-shadow-[0_2px_20px_rgba(0,0,0,0.7)]">
+            <h1 className="qlc-poster-letters font-poster uppercase text-brand-crm leading-[0.82] mt-5 mb-3 text-[clamp(4.5rem,min(13vw,17svh),10rem)]">
               <span className="block">Quarter</span>
               <span className="block">Life</span>
               <span className="block">Crisis</span>
@@ -236,12 +202,13 @@ export default function Home({ upcomingShow, isUpcoming = false }: { upcomingSho
       {/* 3. OVER DE BAND (kort) */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-brand-base2 border-y border-brand-crm/10">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div className="relative justify-self-center lg:justify-self-start w-full max-w-md">
+          <div className="relative justify-self-center lg:justify-self-start w-full max-w-xl">
             <span className="absolute -top-3 right-10 z-10 w-24 h-6 bg-brand-tlbr/40 border border-brand-crm/20 rotate-6" />
-            <img
-              src="/images/band-live.jpg"
-              alt="Quarter Life Crisis live op het podium"
-              className="w-full object-cover border border-brand-crm/20 shadow-[12px_12px_0_0_#5d2a58] -rotate-2"
+            <LazyVideo
+              src="/videos/band.mp4"
+              poster="/images/band-kuil.jpg"
+              aria-label="Quarter Life Crisis arm in arm op het podium van De Kuil"
+              className="w-full aspect-[4/3] object-cover border border-brand-crm/20 shadow-[12px_12px_0_0_#5d2a58] -rotate-2"
             />
           </div>
           <div>

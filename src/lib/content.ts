@@ -53,7 +53,7 @@ function rowToShow(r: ShowRow): Show {
     city: r.city ?? "",
     description: r.description ?? "",
     status: r.status === "past" ? "past" : "upcoming",
-    image: r.image ?? "/images/band-live.jpg",
+    image: r.image ?? "/images/kuil-podium.jpg",
     highlights: r.highlights ?? undefined,
     rsvp: r.rsvp ?? undefined,
     poster: r.poster ?? undefined,

@@ -24,7 +24,7 @@ export default async function HomePage() {
     genre: ["Rock", "Pop Rock", "Coverband"],
     url: "https://quarterlifecrisis.nl/",
     logo: "https://quarterlifecrisis.nl/images/logo.png",
-    image: "https://quarterlifecrisis.nl/images/band-live.jpg",
+    image: "https://quarterlifecrisis.nl/images/kuil-podium.jpg",
     foundingLocation: {
       "@type": "Place",
       name: "Bunschoten-Spakenburg",

@@ -103,6 +103,15 @@ body {
   text-shadow: 0.055em 0.055em 0 #201c26;
 }
 
+/* Geluidsbalkjes op de knop van de openingsvideo */
+@keyframes qlc-eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.qlc-eq {
+  animation: qlc-eq 0.7s ease-in-out infinite;
+}
+
 /* Ticket-perforatie: ronde inkepingen (kleur = paginakleur meegeven via --notch) */
 .qlc-notch {
   position: absolute;

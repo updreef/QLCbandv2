@@ -1,4 +1,5 @@
 import PageHeader from "../PageHeader";
+import LazyVideo from "../LazyVideo";
 
 export default function OverOns({ aantalShows }: { aantalShows: number }) {
   return (
@@ -11,13 +12,13 @@ export default function OverOns({ aantalShows }: { aantalShows: number }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* Photo */}
-          <div className="relative justify-self-center lg:justify-self-start">
+          <div className="relative w-full max-w-xl justify-self-center lg:justify-self-start">
             <span className="absolute -top-3 right-10 z-10 w-24 h-6 bg-brand-tlbr/40 border border-brand-crm/20 rotate-6" aria-hidden />
-            <img
-              src="/images/band-live.jpg"
-              alt="Quarter Life Crisis live op het podium"
-              className="w-full max-w-md object-cover border border-brand-crm/20 shadow-[12px_12px_0_0_#5d2a58] -rotate-2"
-              referrerPolicy="no-referrer"
+            <LazyVideo
+              src="/videos/band.mp4"
+              poster="/images/band-kuil.jpg"
+              aria-label="Quarter Life Crisis arm in arm op het podium van De Kuil"
+              className="w-full aspect-[4/3] object-cover border border-brand-crm/20 shadow-[12px_12px_0_0_#5d2a58] -rotate-2"
             />
           </div>
 
