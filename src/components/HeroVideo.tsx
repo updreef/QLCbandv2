@@ -12,9 +12,9 @@ export default function HeroVideo() {
     const v = ref.current;
     if (!v) return;
     const vorm = window.matchMedia("(max-width: 639px)").matches ? "staand" : "breed";
-    v.poster = `/images/zaal-${vorm}.jpg`;
+    v.poster = `/images/avond-${vorm}.jpg`;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    v.src = `/videos/hero/zaal-${vorm}.mp4`;
+    v.src = `/videos/hero/avond-${vorm}.mp4`;
     v.muted = true;
     v.play().catch(() => {});
 
@@ -30,7 +30,7 @@ export default function HeroVideo() {
   const wissel = () => {
     const v = ref.current;
     if (!v) return;
-    if (!v.src) v.src = `/videos/hero/zaal-${window.innerWidth < 640 ? "staand" : "breed"}.mp4`;
+    if (!v.src) v.src = `/videos/hero/avond-${window.innerWidth < 640 ? "staand" : "breed"}.mp4`;
     v.muted = geluid;
     if (!geluid) v.currentTime = 0;
     v.play().catch(() => {});
@@ -41,7 +41,7 @@ export default function HeroVideo() {
     <>
       {/* Breed scherm: staande telefoonvideo op eigen formaat rechts, zo blijft hij scherp. Telefoon: beeldvullend. */}
       <div className="absolute inset-y-0 right-0 w-full sm:w-[62%] sm:[mask-image:linear-gradient(to_right,transparent,black_50%)]">
-        <video ref={ref} className="w-full h-full object-cover" poster="/images/zaal-breed.jpg" muted loop playsInline preload="none" aria-hidden="true" />
+        <video ref={ref} className="w-full h-full object-cover" poster="/images/avond-breed.jpg" muted loop playsInline preload="none" aria-hidden="true" />
       </div>
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-brand-base3 via-brand-base3/50 to-brand-base3/20 sm:from-brand-base3/60 sm:via-transparent sm:to-transparent" />
       <button
