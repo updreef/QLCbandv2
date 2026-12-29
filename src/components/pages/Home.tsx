@@ -49,7 +49,7 @@ export default function Home({ upcomingShow, isUpcoming = false }: { upcomingSho
               &ldquo;Play loud, grow up later&rdquo;
             </p>
             <div className="w-40 h-2 bg-brand-pb my-5" />
-            <p className="text-brand-crm/80 max-w-xl text-sm sm:text-base leading-relaxed">
+            <p className="text-brand-crm/85 max-w-md text-sm sm:text-base leading-relaxed">
               Zes mannen midden twintig uit Spakenburg en Amersfoort. Ooit gestopt met muziek, nu weer helemaal terug. Covers, eigen werk en de energie die elke show nodig heeft.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
