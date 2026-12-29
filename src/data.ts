@@ -134,16 +134,30 @@ export const shows: Show[] = [
     slug: "feest-de-kuil",
     title: "Kerstcrisis in De Kuil",
     date: "2026-12-12",
-    time: "20:00 - 01:00", // TODO: definitieve tijd bevestigen
-    location: "Sporthal De Kuil",
-    address: "", // TODO: adres invullen
+    time: "20:00 - 01:00",
+    location: "Sportcafé De Kuil",
+    address: "",
     city: "Bunschoten-Spakenburg",
-    description: "Kerstcrisis in De Kuil! Op 12 december sluiten we het jaar af met een knalfeest in Sporthal De Kuil: live QLC én DJ Chesto, kerstsfeer en een volle vloer. Kom los, zing mee en wees erbij. Meld je hieronder aan, dan weten we op hoeveel feestbeesten we kunnen rekenen.",
-    status: 'upcoming',
+    description: "Kerstcrisis in De Kuil! Op 12 december sloten we het jaar af in Sportcafé De Kuil: live QLC én DJ Chesto, in kerstsfeer en tot in de late uurtjes. Bedankt aan iedereen die erbij was!",
+    status: 'past',
     image: "/images/kerstcrisis-de-kuil.jpg",
     poster: "/images/kerstcrisis-de-kuil.jpg",
     highlights: ["Live QLC", "DJ Chesto", "Kerstsfeer in De Kuil", "Dansen tot in de late uurtjes"],
     rsvp: true
+  },
+  {
+    id: "herubo-2026",
+    slug: "herubo-2026",
+    title: "Verjaardag bij Herubo",
+    date: "2026-11-21",
+    time: "Avond",
+    location: "Herubo",
+    address: "",
+    city: "",
+    description: "Op 21 november speelden we op een verjaardagsfeest bij Herubo. Een avond live QLC, met geluid, licht en rook erbij.",
+    status: 'past',
+    image: "/images/herubo.jpg",
+    highlights: ["Live QLC", "Verjaardagsfeest", "Eigen geluid en licht"]
   },
   {
     id: "havenpop-2026",

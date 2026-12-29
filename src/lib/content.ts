@@ -74,14 +74,25 @@ function rowToPost(r: BlogRow): BlogPost {
   };
 }
 
+/** Status volgt uit de datum: de dag na de show is hij vanzelf 'past'. */
+function metStatus(show: Show): Show {
+  const vandaag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
+  return { ...show, status: show.date < vandaag ? "past" : "upcoming" };
+}
+
+/**
+ * Shows uit src/data.ts, aangevuld met Supabase. Een show in Supabase met
+ * dezelfde slug gaat voor, maar vervangt nooit de hele lijst.
+ */
 export async function getShows(): Promise<Show[]> {
-  if (!supabase) return fallbackShows;
-  const { data, error } = await supabase
-    .from("shows")
-    .select("*")
-    .order("date", { ascending: false });
-  if (error || !data || data.length === 0) return fallbackShows;
-  return (data as ShowRow[]).map(rowToShow);
+  const bySlug = new Map(fallbackShows.map((s) => [s.slug, s]));
+  if (supabase) {
+    const { data } = await supabase.from("shows").select("*");
+    for (const row of (data ?? []) as ShowRow[]) bySlug.set(row.slug, rowToShow(row));
+  }
+  return [...bySlug.values()]
+    .map(metStatus)
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function getShow(slug: string): Promise<Show | undefined> {

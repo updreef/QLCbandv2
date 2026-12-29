@@ -6,7 +6,10 @@ export const revalidate = 300;
 
 export default async function HomePage() {
   const shows = await getShows();
-  const upcomingShow = shows.find((s) => s.status === "upcoming");
+  // Eerstvolgende show, ook als er meerdere gepland staan.
+  const upcomingShow = shows
+    .filter((s) => s.status === "upcoming")
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
   // Geen aankomende show? Licht dan de recentste gespeelde show uit als hoogtepunt.
   const lastPlayed = shows
     .filter((s) => s.status === "past")

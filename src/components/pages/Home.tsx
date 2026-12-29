@@ -170,7 +170,7 @@ export default function Home({ upcomingShow, isUpcoming = false }: { upcomingSho
                   href={`/optredens/${upcomingShow.slug}`}
                   className="inline-block mt-1 font-poster uppercase tracking-wider text-base px-6 py-2.5 bg-brand-tlbr text-brand-base3 border-2 border-brand-tlbr hover:bg-transparent hover:text-brand-tlbr transition-colors"
                 >
-                  {isUpcoming ? "Meer details & RSVP" : "Bekijk de video's"}
+                  {isUpcoming ? "Meer details & RSVP" : liveMoments.some((m) => m.showSlug === upcomingShow.slug) ? "Bekijk de video's" : "Meer over deze show"}
                 </Link>
               </div>
             </div>
