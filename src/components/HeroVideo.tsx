@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Volume2 } from "lucide-react";
 
 /** Openingsvideo van de homepage, met een knop om het geluid van de zaal aan te zetten. */
 export default function HeroVideo() {
@@ -47,17 +48,20 @@ export default function HeroVideo() {
       <button
         type="button"
         onClick={wissel}
-        aria-pressed={geluid}
         className={`absolute z-20 right-4 top-24 sm:top-auto sm:bottom-20 sm:right-8 flex items-center gap-3 px-4 py-3 font-poster uppercase tracking-wider text-lg border-2 transition-colors ${
           geluid ? "bg-brand-gold text-brand-base3 border-brand-gold" : "bg-brand-base3/70 text-brand-crm border-brand-crm/50 hover:border-brand-gold hover:text-brand-gold"
         }`}
       >
-        <span className="flex items-end gap-[3px] h-5" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i} className={`w-[4px] h-full origin-bottom bg-current ${geluid ? "qlc-eq" : "scale-y-[0.25]"}`} style={{ animationDelay: `${i * -0.23}s` }} />
-          ))}
-        </span>
-        {geluid ? "Zachter, de buren" : "Zet de zaal aan"}
+        {geluid ? (
+          <span className="flex items-end gap-[3px] h-5" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className="w-[4px] h-full origin-bottom bg-current qlc-eq" style={{ animationDelay: `${i * -0.23}s` }} />
+            ))}
+          </span>
+        ) : (
+          <Volume2 className="w-5 h-5" aria-hidden="true" />
+        )}
+        {geluid ? "Geluid uit" : "Geluid aan"}
       </button>
     </>
   );
