@@ -172,7 +172,7 @@ export const shows: Show[] = [
     city: "Spakenburg",
     description: "QLC stond op Havenpop 2026! Het muziekfestival in de haven van Spakenburg. We speelden een set vol rockcovers en meezingers op een van de mooiste openluchtpodia van de regio. Bekijk hieronder de beelden van deze knaller.",
     status: 'past',
-    image: "/images/havenpop-gitaren.jpg",
+    image: "/images/havenpop-band.jpg",
     poster: "/images/havenpop.jpg",
     photos: ["/images/havenpop-podium.jpg", "/images/havenpop-zang.jpg", "/images/havenpop-toetsen.jpg"],
     highlights: ["Live QLC", "Openluchtfestival", "Haven Spakenburg"]
