@@ -14,7 +14,7 @@ export default function Mannen() {
       <div className="max-w-7xl mx-auto">
         
         <PageHeader label="De mannen" title="De muzikanten">
-          Van jongs af aan bezig met muziek, en op ons 25e besloten om er nooit meer mee te stoppen. Tik op een muzikant voor het hele verhaal. En ja, achter het drumstel is een plek vrij, dus wie weet sta jij hier straks!
+          Van jongs af aan bezig met muziek, en op ons 25e besloten om er nooit meer mee te stoppen. Tik op een muzikant voor het hele verhaal.
         </PageHeader>
 
         {/* Members Grid */}
@@ -110,7 +110,7 @@ export default function Mannen() {
 
               <div className="grid grid-cols-1 md:grid-cols-12">
                 {/* Left side video */}
-                <div className="md:col-span-5 h-48 md:h-full relative border-b-2 md:border-b-0 md:border-r-2 border-brand-crm bg-brand-bg-3">
+                <div className="md:col-span-5 h-48 md:h-full relative border-b-2 md:border-b-0 md:border-r border-brand-crm/15 bg-brand-bg-3">
                   <LazyVideo
                     src={selectedMember.video}
                     poster={selectedMember.avatar}
@@ -134,13 +134,15 @@ export default function Mannen() {
                     {selectedMember.bio}
                   </p>
 
-                  {/* Fun Fact */}
-                  <div className="bg-brand-bg-3 border border-brand-crm/10 p-3  text-xs">
+                  {/* Fun Fact (optioneel) */}
+                  {selectedMember.funFact && (
+                    <div className="bg-brand-bg-3 border border-brand-crm/10 p-3  text-xs">
                     <p className="font-stamp text-brand-gold font-semibold flex items-center gap-1 uppercase tracking-wider">
                       <Star className="w-3.5 h-3.5 fill-brand-amber" /> Fun Fact:
                     </p>
                     <p className="text-brand-text mt-1">{selectedMember.funFact}</p>
                   </div>
+                  )}
 
                   {/* Gear List (optional) */}
                   {selectedMember.gear.length > 0 && (

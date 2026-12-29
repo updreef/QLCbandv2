@@ -87,14 +87,13 @@ export const members: Member[] = [
     gear: []
   },
   {
-    name: "Drummer gezocht",
-    role: "Drums · open plek",
-    open: true,
-    avatar: "",
-    video: "",
-    bio: "Achter het drumstel is een plek vrij! QLC zoekt een fantastische drummer die houdt van stevige meezingers, een volle zaal en lekker samen knallen. Ben of ken jij die drummer? Laat van je horen.",
+    name: "Yoran",
+    role: "Drums",
+    avatar: "/images/members/yoran.jpg",
+    video: "/videos/members/yoran.mp4",
+    bio: "Yoran is onze nieuwe man achter de drums. Een stevige beat, een volle zaal en lekker samen knallen.",
     funFact: "",
-    instagram: "",
+    instagram: "https://instagram.com/yyoorraann",
     gear: []
   },
   {
