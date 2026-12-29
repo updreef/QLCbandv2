@@ -35,7 +35,7 @@ export default function Home({ upcomingShow, isUpcoming = false }: { upcomingSho
       <section className="relative min-h-[92svh] flex items-end sm:items-center overflow-hidden bg-brand-base3">
         <HeroVideo />
 
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-40 sm:pt-24 pb-20 pointer-events-none">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-28 sm:pt-24 pb-20 pointer-events-none">
           <div className="max-w-6xl mx-auto [&_a]:pointer-events-auto">
             <span className="qlc-stamp text-brand-crm bg-brand-pm -rotate-2 inline-block">
               Band &middot; Spakenburg / Amersfoort
