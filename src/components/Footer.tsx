@@ -1,4 +1,5 @@
 import { Phone, MapPin, ArrowRight, Instagram, Mail } from "lucide-react";
+import { CookieKnop } from "./GoogleAnalytics";
 
 const navItems: [string, string][] = [
   ["Home", "/"],
@@ -134,6 +135,7 @@ export default function Footer() {
         {/* Onderbalk */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-crm/50 font-stamp">
           <p>© {currentYear} Quarter Life Crisis (QLC). Alle rechten voorbehouden.</p>
+          <CookieKnop className="underline underline-offset-4 hover:text-brand-tlbr transition-colors" />
           <span>
             Website door{" "}
             <a
